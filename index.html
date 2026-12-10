@@ -37,7 +37,7 @@ ol li:first-child{border-top:0}
 ol b{font-weight:400;font-family:Jua;font-size:19px;display:block;line-height:1.3}
 ol small{color:var(--mute);font-size:14px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
-.k-warm .dot,.k-warm.dot{background:var(--sun)}.k-cardio .dot,.k-cardio.dot{background:var(--mint)}.k-strength .dot,.k-strength.dot{background:var(--pink)}.k-cool .dot,.k-cool.dot{background:var(--lav)}.k-swim .dot,.k-swim.dot{background:var(--sky)}
+.k-pre .dot,.k-pre.dot{background:var(--lav)}.k-warm .dot,.k-warm.dot{background:var(--sun)}.k-cardio .dot,.k-cardio.dot{background:var(--mint)}.k-strength .dot,.k-strength.dot{background:var(--pink)}.k-cool .dot,.k-cool.dot{background:var(--lav)}.k-swim .dot,.k-swim.dot{background:var(--sky)}
 .spec{display:inline-block;margin-top:5px;font-size:13px;background:var(--bg);color:var(--pinkd);border-radius:10px;padding:2px 9px}
 .run .spec{background:var(--card);font-size:15px;padding:4px 12px;margin:0 0 8px}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
@@ -146,7 +146,7 @@ body.has-mini main{padding-bottom:110px}
       <span>띠링 소리</span><div class="seg" data-k="sound"><button data-v="1">켜기</button><button data-v="0">끄기</button></div>
       <span>진동</span><div class="seg" data-k="vib"><button data-v="1">켜기</button><button data-v="0">끄기</button></div>
     </div>
-    <p class="note">뱃살 빼기 코스: 헬스장 날은 유산소(자전거·러닝머신) 위주에 근력 머신 2가지와 윗몸일으키기 머신을 섞고, 수영 날은 다른 운동 없이 수영만 50분 해요. 예상 칼로리는 성인 평균 기준 참고치예요.</p>
+    <p class="note">뱃살 빼기 코스: 헬스장 날은 준비 스트레칭 → 가벼운 유산소 → 근력 머신 → 본 유산소 → 마무리 스트레칭 순서로 50분, 수영 날은 다른 운동 없이 수영만 50분 해요. 예상 칼로리는 성인 평균 기준 참고치예요.</p>
     <p class="note">유튜브 보면서 하려면: 최근 앱 버튼(|||) › 크롬 아이콘 › <b>팝업 화면으로 열기</b></p>
   </section>
 </main>
@@ -187,6 +187,11 @@ body.has-mini main{padding-bottom:110px}
 <script>
 {
 const EX={
+ pre:[
+  {id:'p1',name:'목·어깨 돌리기',cal:2.2,how:'목을 천천히 좌우로 풀고, 어깨를 크게 뒤로 돌려요.'},
+  {id:'p2',name:'팔 크게 돌리기',cal:2.2,how:'양팔을 앞으로·뒤로 크게 돌리며 어깨와 가슴을 풀어요.'},
+  {id:'p3',name:'발목·무릎 풀기',cal:2.2,how:'제자리에서 발목을 돌리고 무릎을 가볍게 굽혔다 펴요. 허리는 곧게.'},
+  {id:'p4',name:'기지개 켜고 제자리 걷기',cal:2.5,how:'양손을 위로 쭉 뻗으며 숨 쉬고, 제자리에서 가볍게 걸어요.'}],
  warm:[
   {id:'w1',m:'tread',name:'러닝머신 천천히 걷기',spec:'추천 속도 3.5~4.5km/h · 경사 0',cal:3.5,how:'팔을 가볍게 흔들며 천천히 몸을 데워요.'},
   {id:'w2',m:'bike',name:'자전거 가볍게 돌리기',spec:'추천 레벨 1~2단계',cal:3.5,how:'가장 가벼운 단계로 다리를 풀어 준다는 느낌으로 돌려요.'}],
@@ -217,6 +222,7 @@ const EX={
 const CO={
  home:['오늘도 왔군. 50분이다. 도망칠 생각은 하지 마라.','어제의 너보다 딱 한 번만 더.','시작이 반이다. 나머지 반은 내가 끌고 간다.','핑계는 집에 두고 와라. 몸만 오면 된다.'],
  start:['좋다. 50분이다. 끝까지 간다.','왔군. 오늘도 시작이다.'],
+ pre:['관절부터 천천히 풀어라. 부상 방지가 기본이다.','몸을 깨우는 시간이다. 서두르지 마라.'],
  warm:['몸부터 데운다. 서두르지 마라.','천천히. 오늘 긴 여정이다.'],
  cardio:['호흡 유지. 페이스는 네가 정한다.','땀은 거짓말 안 한다.','대화가 겨우 될 정도. 그 속도다.'],
  swim:['물속에서도 자세가 생명이다. 호흡에 집중해라.','물살을 갈라라. 전신 운동의 끝판왕이다.','서두르지 마라. 길게 뻗고 끝까지 간다.'],
@@ -228,7 +234,7 @@ const CO={
  swap:['바꿔도 된다. 대신 대충은 안 된다.','좋다. 이걸로 간다.'],
  skip:['이번만이다.','넘어간다. 다음 건 제대로.'],
  done:['오늘도 해냈다. 인정한다.','50분 완료. 내일 또 보자.','이게 꾸준함이다. 잘했다.']};
-const KL={warm:'준비운동',cardio:'유산소',swim:'수영',strength:'근력',cool:'마무리 스트레칭'};
+const KL={pre:'준비 스트레칭',warm:'가벼운 유산소',cardio:'유산소',swim:'수영',strength:'근력',cool:'마무리 스트레칭'};
 const $=s=>document.querySelector(s);
 const line=k=>CO[k][Math.floor(Math.random()*CO[k].length)];
 const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
@@ -263,19 +269,18 @@ function build(){
  }
  const pick=(list,n)=>shuf(list.filter(x=>!avoid.has(x.id)),r).concat(shuf(list.filter(x=>avoid.has(x.id)),r)).slice(0,n);
  const theme='뱃살 타파';
- // 유산소 위주: 근력 머신 2개 + 윗몸일으키기 머신 (약 11분), 나머지는 유산소
+ // 순서: 준비 스트레칭(3분) → 가벼운 유산소(5분) → 근력(약 11분) → 본 유산소(약 26분) → 마무리 스트레칭(5분)
+ const pre=pick(EX.pre,3).map(ex=>T('pre',ex,60));
+ const warm=[T('warm',pick(EX.warm,1)[0],300)];
  const str=[...pick(EX.mach,2),EX.core[0]].map(ex=>({t:'reps',k:'strength',ex,...L}));
  const strSec=str.reduce((s,x)=>s+est(x),0);
- const cSec=Math.max(15,Math.round((3000-600-strSec)/60))*60;
+ const cSec=Math.max(15,Math.round((3000-780-strSec)/60))*60;
  const cs=pick(EX.cardio,2),c1=cs[0],c2=cs.find(x=>x.m!==c1.m)||cs[0];
- const tpl=['집중','릴레이','샌드위치'][Math.floor(r()*3)];
+ const tpl=['집중','릴레이'][Math.floor(r()*2)];
  const half=Math.round(cSec/120)*60;
- const warm=[T('warm',pick(EX.warm,1)[0],300)],cool=pick(EX.cool,5).map(ex=>T('cool',ex,60));
- let mid;
- if(tpl==='집중')mid=[T('cardio',c1,cSec),...str];
- else if(tpl==='릴레이')mid=[T('cardio',c1,half),T('cardio',c2,cSec-half),...str];
- else mid=[T('cardio',c1,half),str[0],T('cardio',c2,cSec-half),...str.slice(1)];
- PLAN={theme,tpl,isSwim:false,steps:[...warm,...mid,...cool]};
+ const cardio=tpl==='집중'?[T('cardio',c1,cSec)]:[T('cardio',c1,half),T('cardio',c2,cSec-half)];
+ const cool=pick(EX.cool,5).map(ex=>T('cool',ex,60));
+ PLAN={theme,tpl,isSwim:false,steps:[...pre,...warm,...str,...cardio,...cool]};
 }
 function fmtMin(s){return Math.round(s/60)+'분'}
 function renderHome(){
@@ -289,7 +294,12 @@ function renderHome(){
  let t=0;
  $('#list').innerHTML=PLAN.steps.map((st,i)=>{
   const a=t;t+=est(st);
-  if(st.k==='cool'&&PLAN.steps[i-1].k==='cool')return'';
+  if(st.k==='pre'&&i>0&&PLAN.steps[i-1].k==='pre')return'';
+  if(st.k==='pre'){
+   const n=PLAN.steps.filter(x=>x.k==='pre');
+   const pCal=n.reduce((s,x)=>s+kcal(x),0);
+   return`<li class="k-pre"><span class="tm">${fmtMin(a)}</span><div><b><span class="dot"></span>준비 스트레칭 ${n.length}가지</b><small>몸 풀기 · ${n.length}분 · 약 ${pCal}kcal · ${n.map(x=>x.ex.name).join(', ')}</small></div></li>`}
+  if(st.k==='cool'&&i>0&&PLAN.steps[i-1].k==='cool')return'';
   if(st.k==='cool'){
    const n=PLAN.steps.filter(x=>x.k==='cool');
    const cCal=n.reduce((s,x)=>s+kcal(x),0);
