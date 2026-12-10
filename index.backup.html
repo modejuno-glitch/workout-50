@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘의 50분</title>
+<meta name="claude:search" content="헬스장에서 핸드폰으로 보는 50분 운동 루틴 앱입니다. 매일 다른 유산소·근력·스트레칭 조합을 뽑아 주고, 타이머와 음성 코치가 하나씩 안내합니다. 파스텔톤 화면에 선글라스 낀 트레이너 캐릭터가 응원하며, 완료한 날은 달력에 도장이 찍힙니다. 홈트레이닝 앱, 운동 타이머, 루틴 생성기와 비슷합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 포근한 파스텔 화면 + 단호한 트레이너 말투의 반전 재미
+   IDEA: 헬스장 벽에 붙은 "오늘의 운동표"와 개인 트레이너
+   PICTURE: 선글라스 낀 강코치 캐릭터와 말풍선, 큰 원형 타이머
+   COLOUR and TYPE: 블러시 핑크 바탕, 민트·라벤더·버터 보조, Jua 제목 + Gowun Dodum 본문
+   LAYOUT: 핸드폰 한 줄 세로 배치, 큰 버튼, 운동 화면은 전체화면 */
+:root{color-scheme:light dark;--bg:light-dark(#fff3f6,#221a24);--card:light-dark(#fff,#2e2431);--ink:light-dark(#3b2c3f,#f7eaf1);--mute:light-dark(#8a7690,#bba8c1);--line:light-dark(#f3dde5,#41334a);--pink:#f6a6bd;--pinkd:light-dark(#d9607f,#f7a9bf);--mint:#b8e6d3;--lav:#d7cdf6;--sun:#ffe2a0;--btn:light-dark(#3b2c3f,#f6a6bd);--btnink:light-dark(#fff,#2a1f2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big,.jua{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400}
+main{max-width:560px;margin:0 auto;padding:0 16px 48px}
+header{padding:28px 4px 8px}
+h1{font-size:40px;line-height:1.05;margin:0}
+.sub{color:var(--mute);margin:6px 0 0}
+.coach{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center;margin:14px 0 18px}
+.coach svg{width:104px;height:104px}
+.bubble{position:relative;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px 16px;margin:0;font-size:17px}
+.bubble::before{content:"";position:absolute;left:-9px;top:44%;width:14px;height:14px;background:var(--card);border-left:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg)}
+.card{background:var(--card);border-radius:24px;padding:20px;margin:0 0 16px;box-shadow:0 6px 24px light-dark(#f3c9d633,#0004)}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+h2{font-size:26px;margin:0}
+.chip{font-size:14px;background:var(--bg);border-radius:99px;padding:4px 12px;color:var(--mute);white-space:nowrap}
+ol{list-style:none;margin:14px 0 18px;padding:0}
+ol li{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:10px 0;border-top:1px dashed var(--line)}
+ol li:first-child{border-top:0}
+.tm{font-family:Jua;font-size:20px;color:var(--mute);text-align:right;white-space:nowrap}
+ol b{font-weight:400;font-family:Jua;font-size:19px;display:block;line-height:1.3}
+ol small{color:var(--mute);font-size:14px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.k-warm .dot,.k-warm.dot{background:var(--sun)}.k-cardio .dot,.k-cardio.dot{background:var(--mint)}.k-strength .dot,.k-strength.dot{background:var(--pink)}.k-cool .dot,.k-cool.dot{background:var(--lav)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;min-height:48px;border-radius:16px}
+button:focus-visible{outline:3px solid var(--pinkd);outline-offset:2px}
+.big{display:block;width:100%;font-size:26px;background:var(--btn);color:var(--btnink);padding:14px;border-radius:20px}
+.ghost{background:var(--bg);padding:10px 14px;font-size:16px}
+#reroll{width:100%;margin-top:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.stat{background:var(--bg);border-radius:18px;padding:12px 14px}
+.stat b{font-family:Jua;font-weight:400;font-size:30px;display:block;line-height:1.1;color:var(--pinkd)}
+.stat span{font-size:14px;color:var(--mute)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:14px}
+.cal i{font-style:normal;color:var(--mute);font-size:13px}
+.cal span{aspect-ratio:1;display:grid;place-items:center;border-radius:50%}
+.cal .on{background:var(--pink);color:#3b2c3f;font-family:Jua}
+.cal .td{outline:2px solid var(--pinkd);outline-offset:-2px}
+.set{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;margin-top:12px}
+.seg{display:flex;background:var(--bg);border-radius:14px;padding:3px}
+.seg button{min-height:40px;padding:6px 14px;background:none;font-size:15px;border-radius:11px}
+.seg button[aria-pressed=true]{background:var(--pink);color:#3b2c3f}
+.note{font-size:14px;color:var(--mute);margin:14px 0 0}
+.run{position:fixed;inset:0;background:var(--bg);overflow-y:auto;z-index:5;padding:max(14px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom))}
+.run>div{max-width:520px;margin:0 auto;display:flex;flex-direction:column;min-height:100%}
+.rtop{display:flex;align-items:center;gap:12px}
+.x{width:48px;background:var(--card);font-size:20px}
+.bar{flex:1;height:10px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--pinkd);transition:width .4s}
+#rcount{font-size:14px;color:var(--mute);white-space:nowrap}
+.kind{margin:18px 0 0;font-size:15px;color:var(--mute)}
+#rname{font-size:36px;line-height:1.1;margin:4px 0 6px;text-wrap:balance}
+.how{margin:0;font-size:16px}
+.ring{position:relative;width:min(62vw,240px);aspect-ratio:1;margin:18px auto 8px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:14}
+.trk{stroke:var(--line)}.arc{stroke:var(--pinkd);stroke-linecap:round;transition:stroke-dashoffset .3s linear}
+.mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.mid strong{font-family:Jua;font-weight:400;font-size:clamp(44px,14vw,60px);line-height:1}
+.mid span{color:var(--mute);font-size:16px}
+.say{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:18px;padding:10px 14px;margin:8px 0}
+.say svg{width:44px;height:44px;flex:none}
+.nextup{color:var(--mute);font-size:15px;margin:4px 0 14px}
+.ctl{margin-top:auto}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.row .ghost{background:var(--card)}
+.done{text-align:center}
+.done>div{justify-content:center;align-items:center;gap:6px}
+.stamp{width:170px;height:170px;border-radius:50%;border:6px double var(--pinkd);color:var(--pinkd);display:grid;place-content:center;font-family:Jua;font-size:30px;line-height:1.1;transform:rotate(-12deg);animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(2.2) rotate(-30deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.stamp{animation:none}.arc,.bar i{transition:none}}
+.dlg{position:fixed;inset:0;background:#0006;display:grid;place-items:center;z-index:9;padding:20px}
+.dlg>div{background:var(--card);border-radius:24px;padding:22px;max-width:340px;width:100%;text-align:center}
+.dlg .row{grid-template-columns:1fr 1fr}
+.fold{background:var(--card);padding:0 14px;font-size:15px;white-space:nowrap}
+.cnt{margin:8px 0 0;font-size:14px;color:var(--mute);text-align:right}
+.vt{grid-column:1/-1;margin:0}
+.yt{display:inline-flex;align-items:center;gap:8px;margin-top:10px;min-height:44px;padding:8px 16px;border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none;font-size:16px;border:2px solid var(--line)}
+.yt svg{width:24px;height:24px}
+.yt.sm{display:flex;width:max-content;min-height:36px;margin-top:6px;padding:4px 12px;font-size:14px;color:var(--pinkd);background:var(--bg);border:0}
+.mini{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:536px;margin:0 auto;background:var(--btn);color:var(--btnink);border-radius:22px;display:flex;gap:6px;padding:6px;z-index:4;box-shadow:0 10px 30px #3b2c3f40}
+.mx{flex:1;display:flex;align-items:center;gap:8px;background:none;color:inherit;text-align:left;padding:4px 10px;min-height:56px}
+.mt{flex:1;overflow:hidden}
+.mx b{font-family:Jua;font-weight:400;display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mx small{opacity:.75;font-size:13px;white-space:nowrap}
+.mx strong{font-family:Jua;font-weight:400;font-size:30px;white-space:nowrap}
+.mbtn{background:var(--pink);color:#3b2c3f;padding:0 14px;font-family:Jua;font-size:16px;max-width:38%}
+body.has-mini main{padding-bottom:110px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="kang" viewBox="0 0 120 120">
+<circle cx="60" cy="60" r="58" fill="#d7cdf6"/>
+<path d="M22 118c4-22 20-32 38-32s34 10 38 32z" fill="#b8e6d3"/><path d="M48 88l12 10 12-10" fill="none" stroke="#8fcfb5" stroke-width="3"/>
+<ellipse cx="60" cy="56" rx="30" ry="32" fill="#ffd9c4"/><ellipse cx="60" cy="86" rx="11" ry="5" fill="#f3c3aa"/>
+<path d="M29 50c0-22 14-32 31-32s31 10 31 32c-6-8-14-12-31-12s-25 4-31 12z" fill="#3b2c3f"/>
+<rect x="29" y="38" width="62" height="9" rx="4.5" fill="#f6a6bd"/>
+<rect x="33" y="53" width="23" height="14" rx="6" fill="#26202a"/><rect x="64" y="53" width="23" height="14" rx="6" fill="#26202a"/><path d="M56 58h8" stroke="#26202a" stroke-width="3"/>
+<path d="M37 57l7-1M68 57l7-1" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+<circle cx="38" cy="74" r="5" fill="#f6a6bd" opacity=".6"/><circle cx="82" cy="74" r="5" fill="#f6a6bd" opacity=".6"/>
+<path d="M52 77q9 5 16-2" fill="none" stroke="#3b2c3f" stroke-width="3" stroke-linecap="round"/>
+</symbol></defs></svg>
+
+<main id="home">
+  <header><h1>오늘의 50분</h1><p class="sub" id="today"></p></header>
+  <section class="coach"><svg role="img" aria-label="강코치"><use href="#kang"/></svg><p class="bubble" id="line"></p></section>
+  <section class="card">
+    <div class="ph"><h2 id="theme"></h2><span class="chip" id="est"></span></div>
+    <ol id="list"></ol>
+    <button class="big" id="go">시작!</button>
+    <button class="ghost" id="reroll">다른 루틴 뽑기</button>
+  </section>
+  <section class="card">
+    <div class="stats"><div class="stat"><b id="streak">0일</b><span>연속 출석</span></div><div class="stat"><b id="month">0회</b><span id="mlabel">이번 달 완료</span></div></div>
+    <div class="cal" id="cal"></div>
+  </section>
+  <section class="card">
+    <h2>설정</h2>
+    <div class="set">
+      <span>난이도</span><div class="seg" data-k="level"><button data-v="easy">쉬움</button><button data-v="normal">보통</button></div>
+      <span>강코치 목소리</span><div class="seg" data-k="voice"><button data-v="1">켜기</button><button data-v="0">끄기</button></div>
+      <button class="ghost vt" id="vtest">강코치 목소리 테스트</button><p class="note vt" id="vstat" aria-live="polite"></p>
+      <span>띠링 소리</span><div class="seg" data-k="sound"><button data-v="1">켜기</button><button data-v="0">끄기</button></div>
+      <span>진동</span><div class="seg" data-k="vib"><button data-v="1">켜기</button><button data-v="0">끄기</button></div>
+    </div>
+    <p class="note">뱃살 빼기 코스: 유산소(자전거·러닝머신) 위주에 근력 머신 2가지와 윗몸일으키기 머신을 섞어요. 맨몸 운동은 빼고 머신만 골랐어요. 처음 쓰는 기구는 [사용법 영상]을 먼저 보고, 항상 가벼운 무게부터!</p>
+    <p class="note">유튜브 보면서 하려면: 최근 앱 버튼(|||) › 크롬 아이콘 › <b>팝업 화면으로 열기</b></p>
+  </section>
+</main>
+
+<section class="run" id="run" hidden><div>
+  <div class="rtop"><button class="x" id="quit" aria-label="그만하기">✕</button><div class="bar"><i id="barf"></i></div><button class="fold" id="fold">작게 보기</button></div>
+  <p class="cnt" id="rcount"></p>
+  <p class="kind" id="rkind"></p>
+  <h2 id="rname"></h2>
+  <p class="how" id="rhow"></p>
+  <a class="yt" id="ryt" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="17" y="3.5" rx="5" fill="#ff3b5c"/><path d="M10 8.5v7l6-3.5z" fill="#fff"/></svg>사용법 영상 보기</a>
+  <div class="ring"><svg viewBox="0 0 200 200"><circle class="trk" cx="100" cy="100" r="88"/><circle class="arc" id="arc" cx="100" cy="100" r="88" stroke-dasharray="552.9"/></svg><div class="mid"><strong id="rbig"></strong><span id="rsub"></span></div></div>
+  <p class="say"><svg aria-hidden="true"><use href="#kang"/></svg><span id="rsay"></span></p>
+  <p class="nextup" id="rnext"></p>
+  <div class="ctl"><button class="big" id="main"></button>
+    <div class="row"><button class="ghost" id="pause">일시정지</button><button class="ghost" id="swap">바꾸기</button><button class="ghost" id="skip">건너뛰기</button></div></div>
+</div></section>
+
+<section class="run done" id="done" hidden><div>
+  <div class="stamp">참 잘<br>했어요</div>
+  <h2 style="font-size:34px;margin-top:24px">오늘의 50분 완료</h2>
+  <p id="dstat" class="sub"></p>
+  <p class="say" style="text-align:left"><svg aria-hidden="true"><use href="#kang"/></svg><span id="dsay"></span></p>
+  <button class="big" id="home-btn" style="margin-top:16px">홈으로</button>
+</div></section>
+
+<div class="mini" id="mini" hidden>
+  <button class="mx" id="mexp" aria-label="운동 화면 펼치기"><span class="dot" id="mdot"></span><span class="mt"><b id="mname"></b><small id="msub"></small></span><strong id="mtime"></strong></button>
+  <button class="mbtn" id="mmain"></button>
+</div>
+
+<div class="dlg" id="ask" hidden><div>
+  <h2>여기서 그만할까요?</h2><p class="sub">강코치: "포기는 습관이 된다. 그래도 네가 정해라."</p>
+  <div class="row"><button class="big" id="keep" style="font-size:20px">계속하기</button><button class="ghost" id="stop">그만하기</button></div>
+</div></div>
+
+<script>
+{
+const EX={
+ warm:[
+  {id:'w1',name:'러닝머신 천천히 걷기',how:'속도 4~5km/h. 팔을 가볍게 흔들며 몸을 데워요.'},
+  {id:'w2',name:'자전거 가볍게 돌리기',how:'저항은 가장 낮게. 다리를 풀어 준다는 느낌으로.'}],
+ cardio:[
+  {id:'c1',m:'bike',name:'실내 자전거',how:'저항 3~5. 숨이 조금 찰 정도로 일정하게 밟아요. 허리는 곧게.'},
+  {id:'c2',m:'bike',name:'자전거 인터벌',how:'3분 편하게 → 1분 조금 빠르게. 이걸 반복해요. 뱃살엔 인터벌이 최고.'},
+  {id:'c7',m:'bike',name:'자전거 계단 오르기',how:'5분마다 저항을 1씩 올렸다가, 마지막 5분은 다시 내려요.'},
+  {id:'c3',m:'tread',name:'러닝머신 경사 걷기',how:'경사 3~6, 속도 4.5~5.5. 손잡이에 기대지 말고 가슴을 펴요.'},
+  {id:'c4',m:'tread',name:'러닝머신 걷기 인터벌',how:'2분 보통 걷기 → 1분 빠르게 걷기. 이걸 반복해요.'},
+  {id:'c8',m:'tread',name:'러닝머신 언덕 넘기',how:'경사를 2 → 4 → 6 → 4 → 2로, 3분마다 바꿔요. 언덕을 넘는 기분으로.'}],
+ core:[
+  {id:'a7',g:'core',name:'윗몸일으키기 머신 (가볍게)',q:'업도미널 크런치 머신 사용법',how:'가장 가벼운 무게로! 등은 등받이에 붙이고, 배를 살짝 조이는 만큼만 작게 움직여요. 허리가 뻐근하면 [바꾸기]로 다른 머신으로.',reps:10}],
+ mach:[
+  {id:'l1',g:'mach',name:'레그프레스',q:'레그프레스 사용법',how:'등과 엉덩이를 등받이에 딱 붙이고 밀어요. 무릎은 끝까지 펴지 말기. 큰 근육을 쓰면 지방이 잘 타요.'},
+  {id:'u1',g:'mach',name:'랫풀다운',q:'랫풀다운 사용법',how:'가슴을 펴고 바를 쇄골 쪽으로 당겨요. 몸을 뒤로 젖히지 않기.'},
+  {id:'l2',g:'mach',name:'레그 익스텐션',q:'레그 익스텐션 사용법',how:'다리를 쭉 펴고 1초 멈춘 뒤 천천히 내려요. 허벅지 앞이 뜨거워져요.'},
+  {id:'l4',g:'mach',name:'힙 어브덕션',q:'힙 어브덕션 머신 사용법',how:'다리를 바깥으로 밀어요. 엉덩이 옆이 뜨거워지면 성공.'},
+  {id:'l5',g:'mach',name:'힙 어덕션',q:'힙 어덕션 머신 사용법',how:'다리를 안쪽으로 모아요. 허벅지 안쪽 운동이에요.'},
+  {id:'u2',g:'mach',name:'체스트프레스',q:'체스트프레스 머신 사용법',how:'등을 등받이에 붙인 채 앞으로 밀어요. 팔꿈치는 끝까지 펴지 않기.'},
+  {id:'u8',g:'mach',name:'숄더프레스 머신',q:'숄더프레스 머신 사용법',how:'등받이에 기대어 머리 위로 밀어 올려요. 허리가 뜨지 않게.'},
+  {id:'u4',g:'mach',name:'펙덱 플라이',q:'펙덱 플라이 사용법',how:'큰 나무를 안듯이 팔을 모으고, 천천히 벌려요.'}],
+ cool:[
+  {id:'s1',name:'허벅지 앞 늘리기',how:'벽을 잡고 한쪽 발목을 뒤로 잡아요. 30초씩 양쪽.'},
+  {id:'s2',name:'종아리 늘리기',how:'벽을 밀며 한 발을 뒤로 쭉. 30초씩 양쪽.'},
+  {id:'s3',name:'가슴 열기',how:'기둥에 팔을 대고 몸을 반대로 살짝 돌려요.'},
+  {id:'s4',name:'어깨 당기기',how:'한 팔을 가슴 앞으로 가로질러 당겨요. 30초씩.'},
+  {id:'s5',name:'벤치에 앉아 4자 늘리기',how:'발목을 반대 무릎에 올리고 가슴을 편 채 그대로. 허리 숙이지 않기.'},
+  {id:'s6',name:'목 옆 늘리기',how:'귀를 어깨 쪽으로 천천히. 30초씩 양쪽.'},
+  {id:'s7',name:'깍지 끼고 위로 쭉',how:'손깍지를 끼고 하늘로 쭉 밀며 깊게 숨 쉬어요.'}]};
+const CO={
+ home:['오늘도 왔군. 50분이다. 도망칠 생각은 하지 마라.','어제의 너보다 딱 한 번만 더.','시작이 반이다. 나머지 반은 내가 끌고 간다.','핑계는 집에 두고 와라. 몸만 오면 된다.'],
+ start:['좋다. 50분이다. 끝까지 간다.','왔군. 오늘도 시작이다.'],
+ warm:['몸부터 데운다. 서두르지 마라.','천천히. 오늘 긴 여정이다.'],
+ cardio:['호흡 유지. 페이스는 네가 정한다.','땀은 거짓말 안 한다.','대화가 겨우 될 정도. 그 속도다.'],
+ strength:['허리 곧게. 천천히. 그게 진짜다.','무게보다 자세다.','내려갈 때 천천히. 버텨라.'],
+ core:['배꼽을 등에 붙여라. 뱃살, 오늘 끝장낸다.','배에 힘. 숨은 참지 말고 내쉬어라.','허리 말고 배로 한다. 천천히.'],
+ rest:['쉬어라. 숨 고르고 다시 간다.','물 한 모금. 딱 거기까지.'],
+ half:['절반 왔다. 여기서 멈추는 사람 아니지?','반 남았다. 계속 간다.'],
+ cool:['잘 버텼다. 이제 풀어준다.','천천히 숨 쉬면서 늘려라.'],
+ swap:['바꿔도 된다. 대신 대충은 안 된다.','좋다. 이걸로 간다.'],
+ skip:['이번만이다.','넘어간다. 다음 건 제대로.'],
+ done:['오늘도 해냈다. 인정한다.','50분 완료. 내일 또 보자.','이게 꾸준함이다. 잘했다.']};
+const KL={warm:'준비운동',cardio:'유산소',strength:'근력',cool:'마무리 스트레칭'};
+const $=s=>document.querySelector(s);
+const line=k=>CO[k][Math.floor(Math.random()*CO[k].length)];
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const TODAY=dk(new Date());
+let S=Object.assign({level:'easy',voice:'1',sound:'1',vib:'1'},ld('o50.set',{}));
+let REC=ld('o50.rec',{});
+let RR=ld('o50.reroll',{d:TODAY,n:0}); if(RR.d!==TODAY)RR={d:TODAY,n:0};
+let PLAN=null,R=null,ac=null,lock=null,koV=null;
+
+function hash(s){let h=1779033703;for(const c of s){h=Math.imul(h^c.charCodeAt(0),3432918353);h=h<<13|h>>>19}return h>>>0}
+function rng(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function lastIds(){const k=Object.keys(REC).filter(x=>x<TODAY).sort().pop();return new Set(k?REC[k].ids||[]:[])}
+function lv(){return S.level==='normal'?{sets:3,reps:12,rest:45}:{sets:2,reps:10,rest:60}}
+const est=st=>st.t==='time'?st.sec:st.sets*((st.ex.hold||40)+st.rest)+30;
+// 유튜브 쇼츠 검색으로 연결 (특정 영상이 지워져도 링크가 깨지지 않게)
+const yt=ex=>{const q=ex.q||(ex.m==='bike'?'실내자전거 올바른 자세':ex.m==='tread'?'러닝머신 경사 걷기 자세':'');return q?'https://www.youtube.com/results?search_query='+encodeURIComponent(q+' shorts'):''};
+const kl=st=>st.ex.g==='core'?'뱃살 운동':KL[st.k];
+const unit=st=>st.ex.hold?`${st.ex.hold}초 버티기`:st.ex.reps?`${st.ex.reps}회`:st.ex.g==='core'?`${st.reps*2}번`:`${st.reps}회`;
+
+function build(){
+ const r=rng(hash(TODAY+'#'+RR.n+S.level)),avoid=lastIds(),L=lv();
+ const pick=(list,n)=>shuf(list.filter(x=>!avoid.has(x.id)),r).concat(shuf(list.filter(x=>avoid.has(x.id)),r)).slice(0,n);
+ const theme='뱃살 타파';
+ // 유산소 위주: 근력 머신 2개 + 윗몸일으키기 머신 (약 11분), 나머지는 유산소
+ const str=[...pick(EX.mach,2),EX.core[0]].map(ex=>({t:'reps',k:'strength',ex,...L}));
+ const strSec=str.reduce((s,x)=>s+est(x),0);
+ const cSec=Math.max(15,Math.round((3000-600-strSec)/60))*60;
+ const cs=pick(EX.cardio,6),c1=cs[0],c2=cs.find(x=>x.m!==c1.m);
+ const tpl=['집중','릴레이','샌드위치'][Math.floor(r()*3)];
+ const half=Math.round(cSec/120)*60;
+ const T=(k,ex,sec)=>({t:'time',k,ex,sec});
+ const warm=[T('warm',pick(EX.warm,1)[0],300)],cool=pick(EX.cool,5).map(ex=>T('cool',ex,60));
+ let mid;
+ if(tpl==='집중')mid=[T('cardio',c1,cSec),...str];
+ else if(tpl==='릴레이')mid=[T('cardio',c1,half),T('cardio',c2,cSec-half),...str];
+ else mid=[T('cardio',c1,half),str[0],T('cardio',c2,cSec-half),...str.slice(1)];
+ PLAN={theme,tpl,steps:[...warm,...mid,...cool]};
+}
+function fmtMin(s){return Math.round(s/60)+'분'}
+function renderHome(){
+ const d=new Date();
+ $('#today').textContent=`${d.getMonth()+1}월 ${d.getDate()}일 ${'일월화수목금토'[d.getDay()]}요일`;
+ $('#line').textContent=line('home');
+ $('#theme').textContent=`${PLAN.theme} 데이`;
+ const tot=PLAN.steps.reduce((s,x)=>s+est(x),0);
+ $('#est').textContent=`${PLAN.tpl} 코스 · 약 ${fmtMin(tot)}`;
+ let t=0;
+ $('#list').innerHTML=PLAN.steps.map((st,i)=>{
+  const a=t;t+=est(st);
+  if(st.k==='cool'&&PLAN.steps[i-1].k==='cool')return'';
+  if(st.k==='cool'){const n=PLAN.steps.filter(x=>x.k==='cool');return`<li class="k-cool"><span class="tm">${fmtMin(a)}</span><div><b><span class="dot"></span>스트레칭 ${n.length}가지</b><small>${n.map(x=>x.ex.name).join(', ')}</small></div></li>`}
+  const info=st.t==='time'?`${kl(st)} · ${fmtMin(st.sec)}`:`${kl(st)} · ${unit(st)} × ${st.sets}세트`;
+  const y=st.k==='strength'?yt(st.ex):'';
+  return`<li class="k-${st.k}"><span class="tm">${fmtMin(a)}</span><div><b><span class="dot"></span>${st.ex.name}</b><small>${info}</small>${y?`<a class="yt sm" href="${y}" target="_blank" rel="noopener">▶ 사용법 영상</a>`:''}</div></li>`}).join('');
+ // 기록
+ let n=0;const c=new Date();if(!REC[dk(c)])c.setDate(c.getDate()-1);
+ while(REC[dk(c)]){n++;c.setDate(c.getDate()-1)}
+ $('#streak').textContent=n+'일';
+ const ym=TODAY.slice(0,7);
+ $('#month').textContent=Object.keys(REC).filter(k=>k.startsWith(ym)).length+'회';
+ $('#mlabel').textContent=`${d.getMonth()+1}월 완료`;
+ const first=new Date(d.getFullYear(),d.getMonth(),1).getDay(),days=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+ let h='일월화수목금토'.split('').map(x=>`<i>${x}</i>`).join('')+'<span></span>'.repeat(first);
+ for(let i=1;i<=days;i++){const k=ym+'-'+String(i).padStart(2,'0');h+=`<span class="${REC[k]?'on':''} ${k===TODAY?'td':''}">${i}</span>`}
+ $('#cal').innerHTML=h;
+ $('#go').textContent=R?'운동 화면 펼치기':'시작!';$('#reroll').hidden=!!R;
+ document.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',S[g.dataset.k]===b.dataset.v)));
+}
+
+/* 소리·음성·진동 */
+let U=null;
+function speak(t,cb){
+ const ss=window.speechSynthesis;
+ if(!ss){cb&&cb('none');return}
+ if(S.voice!=='1'&&!cb)return;
+ try{
+  const go=()=>{U=new SpeechSynthesisUtterance(t);U.lang='ko-KR';U.rate=1;U.pitch=.8;if(koV)U.voice=koV;
+   if(cb){U.onstart=()=>cb('start');U.onerror=e=>cb('error',e.error)}
+   ss.resume();ss.speak(U)};
+  // 크롬(안드로이드)은 cancel 직후 바로 speak 하면 소리를 삼키는 버그가 있어 잠깐 기다림
+  if(ss.speaking||ss.pending){ss.cancel();setTimeout(go,180)}else go();
+ }catch(e){cb&&cb('error',e.message)}
+}
+function testVoice(){
+ const el=$('#vstat');el.textContent='확인 중…';let ok=false;
+ unlock();
+ speak('강코치다. 목소리 잘 들리나?',(s,err)=>{
+  if(s==='none')el.textContent='이 화면에서는 목소리를 낼 수 없어요. 링크를 크롬 앱에서 열어 주세요.';
+  else if(s==='start'){ok=true;el.textContent='들리면 성공! 안 들리면 미디어 볼륨을 올려 주세요.'}
+  else el.textContent=`목소리 오류(${err}). 크롬 앱에서 열어 보세요.`});
+ setTimeout(()=>{if(!ok&&el.textContent==='확인 중…')el.textContent='소리가 안 나면: ① 미디어 볼륨 올리기 ② 크롬 앱에서 링크 열기 ③ 설정 › 텍스트 음성 변환에서 한국어 음성 설치'},2500);
+}
+function unlock(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}}
+function pickVoice(){try{koV=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ko'))||null}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function tone(f,d,at=0){if(S.sound!=='1'||!ac)return;try{const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
+const ding=()=>{tone(1320,.25);tone(1760,.45,.13)};
+function vib(p){if(S.vib!=='1')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+async function wake(){try{lock=await navigator.wakeLock.request('screen')}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(R&&!document.hidden)wake()});
+
+/* 운동 진행 */
+const cur=()=>R.steps[R.i];
+function say(t){$('#rsay').textContent=t;speak(t)}
+function desc(st){return st.t==='time'?`${st.ex.name} ${Math.round(st.sec/60)}분`:`${st.ex.name} ${unit(st)} ${st.sets}세트`}
+function timer(s){R.total=s;R.end=Date.now()+s*1000;R.last=null;R.paused=false}
+function prep(first){R.phase='prep';timer(first?6:10);vib(150);say(first?`${line('start')} 첫 번째, ${desc(cur())}.`:`다음은 ${desc(cur())}. 준비!`);draw()}
+function work(){
+ const st=cur();R.phase='work';
+ if(st.t==='time'){timer(st.sec);say(line(st.k))}
+ else{
+  if(st.ex.hold)timer(st.ex.hold);else R.end=0;
+  say(R.set===1?`${line(st.ex.g==='core'?'core':'strength')} ${unit(st)} 시작.`:`${R.set}세트. ${unit(st)} 간다.`)}
+ vib(200);draw()}
+function doneSet(){const st=cur();if(R.set<st.sets){R.phase='rest';timer(st.rest);say(`${line('rest')} ${st.rest}초 휴식.`);draw()}else next()}
+function next(){R.i++;R.set=1;if(R.i>=R.steps.length)finish();else prep(false)}
+function onEnd(){if(R.phase==='prep')work();else if(R.phase==='rest'){R.set++;work()}else if(cur().t==='reps')doneSet();else next()}
+function onSec(left){
+ if(left>0&&left<=3)tone(660,.12);
+ if(left===0){ding();vib([200,80,200]);onEnd();return}
+ const st=cur();
+ if(R.phase==='work'&&st.t==='time'&&st.sec>=240){
+  if(left===Math.floor(st.sec/2))say(line('half'));
+  else if((left===300||left===60)&&st.sec>left+30)say(left===60?'1분 남았다. 끝까지.':'5분 남았다. 버텨라.')}
+}
+function tick(){if(!R||R.paused||!R.end)return;const left=Math.max(0,Math.ceil((R.end-Date.now())/1000));if(left!==R.last){R.last=left;onSec(left)}if(R)drawTime()}
+// 다른 앱을 보는 동안에도 타이머가 느려지지 않도록 워커에서 시계를 돌림
+try{const w=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),250)'],{type:'text/javascript'})));w.onmessage=tick}catch(e){setInterval(tick,250)}
+
+const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function drawTime(){
+ const left=R.paused?Math.ceil(R.left/1000):R.end?Math.max(0,Math.ceil((R.end-Date.now())/1000)):0;
+ const st=cur(),reps=R.phase==='work'&&st.t==='reps'&&!st.ex.hold;
+ $('#rbig').textContent=reps?unit(st):mmss(left);
+ $('#arc').style.strokeDashoffset=reps?0:552.9*(1-left/R.total);
+ let rem=R.steps.slice(R.i+1).reduce((s,x)=>s+est(x),0)+(R.end?left:est(st)/2);
+ $('#rcount').textContent=`${R.i+1}/${R.steps.length} · 약 ${Math.max(1,Math.round(rem/60))}분 남음`;
+ $('#mtime').textContent=$('#rbig').textContent;
+ $('#msub').textContent=`${$('#rsub').textContent}${R.paused?' · 일시정지':''} · ${R.i+1}/${R.steps.length}`;
+}
+function draw(){
+ const st=cur(),nx=R.steps[R.i+1];
+ $('#rkind').innerHTML=`<span class="dot k-${st.k}"></span>${kl(st)}`;
+ $('#rname').textContent=st.ex.name;$('#rhow').textContent=st.ex.how;
+ const y=yt(st.ex);$('#ryt').hidden=!y;if(y)$('#ryt').href=y;
+ $('#rsub').textContent=R.phase==='prep'?'준비':R.phase==='rest'?'휴식':st.t==='reps'?`${R.set}/${st.sets} 세트`:'남은 시간';
+ $('#main').textContent=R.phase==='prep'?'바로 시작':R.phase==='rest'?'휴식 끝, 바로 시작':st.t==='reps'?'세트 완료!':'완료하고 다음';
+ $('#rnext').textContent=nx?`다음: ${nx.ex.name}`:'이게 마지막이다.';
+ $('#barf').style.width=(R.i/R.steps.length*100)+'%';
+ $('#pause').textContent=R.paused?'계속':'일시정지';
+ $('#pause').disabled=!R.end&&!R.paused;
+ $('#mname').textContent=st.ex.name;$('#mdot').className=`dot k-${st.k}`;$('#mmain').textContent=R.phase==='work'?(st.t==='reps'?'세트 완료':'다음'):'시작';
+ drawTime();
+}
+function pause(on){if(on&&!R.paused&&R.end){R.left=R.end-Date.now();R.paused=true}else if(!on&&R.paused){R.end=Date.now()+R.left;R.paused=false}draw()}
+function swap(){
+ const st=cur(),used=new Set(R.steps.map(x=>x.ex.id));
+ const pool=st.k==='strength'?[...EX.mach,...EX.core]:EX[st.k];
+ const c=pool.filter(x=>!used.has(x.id));if(!c.length){say('바꿀 게 없다. 이걸로 간다.');return}
+ st.ex=c[Math.floor(Math.random()*c.length)];R.set=1;R.end=0;R.paused=false;
+ speak(line('swap'));setTimeout(()=>prep(false),1300);draw()}
+function start(){
+ unlock();wake();
+ R={steps:PLAN.steps.map(x=>({...x})),i:0,set:1,t0:Date.now(),mini:false};
+ $('#run').hidden=false;$('#home').hidden=true;prep(true)}
+function mini(on){
+ R.mini=on;$('#run').hidden=on;$('#home').hidden=!on;$('#mini').hidden=!on;document.body.classList.toggle('has-mini',on);
+ if(on)renderHome();draw();scrollTo(0,0)}
+function endRun(){R=null;$('#mini').hidden=true;document.body.classList.remove('has-mini')}
+function close(){endRun();try{speechSynthesis.cancel()}catch(e){}try{lock&&lock.release()}catch(e){}lock=null;$('#run').hidden=true;$('#done').hidden=true;$('#ask').hidden=true;$('#home').hidden=false;renderHome();scrollTo(0,0)}
+function finish(){
+ const m=Math.round((Date.now()-R.t0)/60000);
+ REC[TODAY]={m,ids:R.steps.map(x=>x.ex.id)};sv('o50.rec',REC);
+ endRun();$('#run').hidden=true;$('#home').hidden=true;$('#done').hidden=false;
+ const l=line('done');$('#dsay').textContent=l;$('#dstat').textContent=`${m}분 동안 ${PLAN.steps.length}가지 운동을 해냈어요.`;
+ ding();tone(2093,.6,.35);vib([100,60,100,60,300]);speak(l)}
+
+$('#go').onclick=()=>R?mini(false):start();
+$('#reroll').onclick=()=>{if(R)return;RR.n++;sv('o50.reroll',RR);build();renderHome()};
+const act=()=>{if(R.paused)pause(false);if(R.phase==='prep')work();else if(R.phase==='rest'){R.set++;work()}else if(cur().t==='reps')doneSet();else next()};
+$('#main').onclick=act;$('#mmain').onclick=act;
+$('#fold').onclick=()=>mini(true);$('#mexp').onclick=()=>mini(false);$('#vtest').onclick=testVoice;
+$('#pause').onclick=()=>pause(!R.paused);
+$('#swap').onclick=swap;
+$('#skip').onclick=()=>{speak(line('skip'));setTimeout(next,0)};
+$('#quit').onclick=()=>{pause(true);$('#ask').hidden=false};
+$('#keep').onclick=()=>{$('#ask').hidden=true;pause(false)};
+$('#stop').onclick=close;
+$('#home-btn').onclick=close;
+document.querySelectorAll('.seg').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;S[g.dataset.k]=b.dataset.v;sv('o50.set',S);if(g.dataset.k==='level')build();renderHome()});
+build();renderHome();
+}
+</script>
+</body>
+</html>

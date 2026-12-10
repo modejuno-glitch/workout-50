@@ -13,7 +13,7 @@
    PICTURE: 선글라스 낀 강코치 캐릭터와 말풍선, 큰 원형 타이머
    COLOUR and TYPE: 블러시 핑크 바탕, 민트·라벤더·버터 보조, Jua 제목 + Gowun Dodum 본문
    LAYOUT: 핸드폰 한 줄 세로 배치, 큰 버튼, 운동 화면은 전체화면 */
-:root{color-scheme:light dark;--bg:light-dark(#fff3f6,#221a24);--card:light-dark(#fff,#2e2431);--ink:light-dark(#3b2c3f,#f7eaf1);--mute:light-dark(#8a7690,#bba8c1);--line:light-dark(#f3dde5,#41334a);--pink:#f6a6bd;--pinkd:light-dark(#d9607f,#f7a9bf);--mint:#b8e6d3;--lav:#d7cdf6;--sun:#ffe2a0;--btn:light-dark(#3b2c3f,#f6a6bd);--btnink:light-dark(#fff,#2a1f2c)}
+:root{color-scheme:light dark;--bg:light-dark(#fff3f6,#221a24);--card:light-dark(#fff,#2e2431);--ink:light-dark(#3b2c3f,#f7eaf1);--mute:light-dark(#8a7690,#bba8c1);--line:light-dark(#f3dde5,#41334a);--pink:#f6a6bd;--pinkd:light-dark(#d9607f,#f7a9bf);--mint:#b8e6d3;--lav:#d7cdf6;--sun:#ffe2a0;--sky:#b5e2fa;--btn:light-dark(#3b2c3f,#f6a6bd);--btnink:light-dark(#fff,#2a1f2c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
@@ -37,12 +37,15 @@ ol li:first-child{border-top:0}
 ol b{font-weight:400;font-family:Jua;font-size:19px;display:block;line-height:1.3}
 ol small{color:var(--mute);font-size:14px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
-.k-warm .dot,.k-warm.dot{background:var(--sun)}.k-cardio .dot,.k-cardio.dot{background:var(--mint)}.k-strength .dot,.k-strength.dot{background:var(--pink)}.k-cool .dot,.k-cool.dot{background:var(--lav)}
+.k-warm .dot,.k-warm.dot{background:var(--sun)}.k-cardio .dot,.k-cardio.dot{background:var(--mint)}.k-strength .dot,.k-strength.dot{background:var(--pink)}.k-cool .dot,.k-cool.dot{background:var(--lav)}.k-swim .dot,.k-swim.dot{background:var(--sky)}
+.spec{display:inline-block;margin-top:5px;font-size:13px;background:var(--bg);color:var(--pinkd);border-radius:10px;padding:2px 9px}
+.run .spec{background:var(--card);font-size:15px;padding:4px 12px;margin:0 0 8px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.acts.one{grid-template-columns:1fr}
 button{font:inherit;color:inherit;cursor:pointer;border:0;min-height:48px;border-radius:16px}
 button:focus-visible{outline:3px solid var(--pinkd);outline-offset:2px}
 .big{display:block;width:100%;font-size:26px;background:var(--btn);color:var(--btnink);padding:14px;border-radius:20px}
 .ghost{background:var(--bg);padding:10px 14px;font-size:16px}
-#reroll{width:100%;margin-top:10px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
 .stat{background:var(--bg);border-radius:18px;padding:12px 14px}
 .stat b{font-family:Jua;font-weight:400;font-size:30px;display:block;line-height:1.1;color:var(--pinkd)}
@@ -125,7 +128,10 @@ body.has-mini main{padding-bottom:110px}
     <div class="ph"><h2 id="theme"></h2><span class="chip" id="est"></span></div>
     <ol id="list"></ol>
     <button class="big" id="go">시작!</button>
-    <button class="ghost" id="reroll">다른 루틴 뽑기</button>
+    <div class="acts" id="acts">
+      <button class="ghost" id="reroll">다른 루틴 뽑기</button>
+      <button class="ghost" id="swimbtn">수영 데이로</button>
+    </div>
   </section>
   <section class="card">
     <div class="stats"><div class="stat"><b id="streak">0일</b><span>연속 출석</span></div><div class="stat"><b id="month">0회</b><span id="mlabel">이번 달 완료</span></div></div>
@@ -140,7 +146,7 @@ body.has-mini main{padding-bottom:110px}
       <span>띠링 소리</span><div class="seg" data-k="sound"><button data-v="1">켜기</button><button data-v="0">끄기</button></div>
       <span>진동</span><div class="seg" data-k="vib"><button data-v="1">켜기</button><button data-v="0">끄기</button></div>
     </div>
-    <p class="note">뱃살 빼기 코스: 유산소(자전거·러닝머신) 위주에 근력 머신 2가지와 윗몸일으키기 머신을 섞어요. 맨몸 운동은 빼고 머신만 골랐어요. 처음 쓰는 기구는 [사용법 영상]을 먼저 보고, 항상 가벼운 무게부터!</p>
+    <p class="note">뱃살 빼기 코스: 헬스장 날은 유산소(자전거·러닝머신) 위주에 근력 머신 2가지와 윗몸일으키기 머신을 섞고, 수영 날은 다른 운동 없이 수영만 50분 해요. 예상 칼로리는 성인 평균 기준 참고치예요.</p>
     <p class="note">유튜브 보면서 하려면: 최근 앱 버튼(|||) › 크롬 아이콘 › <b>팝업 화면으로 열기</b></p>
   </section>
 </main>
@@ -150,6 +156,7 @@ body.has-mini main{padding-bottom:110px}
   <p class="cnt" id="rcount"></p>
   <p class="kind" id="rkind"></p>
   <h2 id="rname"></h2>
+  <p class="spec" id="rspec" hidden></p>
   <p class="how" id="rhow"></p>
   <a class="yt" id="ryt" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="17" y="3.5" rx="5" fill="#ff3b5c"/><path d="M10 8.5v7l6-3.5z" fill="#fff"/></svg>사용법 영상 보기</a>
   <div class="ring"><svg viewBox="0 0 200 200"><circle class="trk" cx="100" cy="100" r="88"/><circle class="arc" id="arc" cx="100" cy="100" r="88" stroke-dasharray="552.9"/></svg><div class="mid"><strong id="rbig"></strong><span id="rsub"></span></div></div>
@@ -181,39 +188,38 @@ body.has-mini main{padding-bottom:110px}
 {
 const EX={
  warm:[
-  {id:'w1',name:'러닝머신 천천히 걷기',how:'속도 4~5km/h. 팔을 가볍게 흔들며 몸을 데워요.'},
-  {id:'w2',name:'자전거 가볍게 돌리기',how:'저항은 가장 낮게. 다리를 풀어 준다는 느낌으로.'}],
+  {id:'w1',m:'tread',name:'러닝머신 천천히 걷기',spec:'추천 속도 3.5~4.5km/h · 경사 0',cal:3.5,how:'팔을 가볍게 흔들며 천천히 몸을 데워요.'},
+  {id:'w2',m:'bike',name:'자전거 가볍게 돌리기',spec:'추천 레벨 1~2단계',cal:3.5,how:'가장 가벼운 단계로 다리를 풀어 준다는 느낌으로 돌려요.'}],
  cardio:[
-  {id:'c1',m:'bike',name:'실내 자전거',how:'저항 3~5. 숨이 조금 찰 정도로 일정하게 밟아요. 허리는 곧게.'},
-  {id:'c2',m:'bike',name:'자전거 인터벌',how:'3분 편하게 → 1분 조금 빠르게. 이걸 반복해요. 뱃살엔 인터벌이 최고.'},
-  {id:'c7',m:'bike',name:'자전거 계단 오르기',how:'5분마다 저항을 1씩 올렸다가, 마지막 5분은 다시 내려요.'},
-  {id:'c3',m:'tread',name:'러닝머신 경사 걷기',how:'경사 3~6, 속도 4.5~5.5. 손잡이에 기대지 말고 가슴을 펴요.'},
-  {id:'c4',m:'tread',name:'러닝머신 걷기 인터벌',how:'2분 보통 걷기 → 1분 빠르게 걷기. 이걸 반복해요.'},
-  {id:'c8',m:'tread',name:'러닝머신 언덕 넘기',how:'경사를 2 → 4 → 6 → 4 → 2로, 3분마다 바꿔요. 언덕을 넘는 기분으로.'}],
+  {id:'c1',m:'bike',name:'실내 자전거',spec:['추천 레벨 3~5단계 · 60~70 RPM','추천 레벨 5~7단계 · 70~80 RPM'],cal:[6.0,7.2],how:'숨이 조금 찰 정도로 일정하게 밟아요. 허리는 곧게.'},
+  {id:'c3',m:'tread',name:'러닝머신',spec:['추천 속도 4.5~5.5km/h · 경사 0','추천 속도 5.5~6.5km/h · 경사 0'],cal:[5.5,6.8],how:'손잡이에 기대지 말고 가슴을 펴고 일정한 속도로 걸어요.'}],
+ swim:[
+  {id:'sw1',m:'swim',name:'수영',spec:['추천 페이스 천천히 · 중간 휴식 자유','추천 페이스 보통 · 25m 반복'],cal:[7.0,8.5],q:'수영 자유형 초보 호흡법',how:'자유형·평영·물속 걷기 편한 방식으로 50분! 중간에 숨 고르며 내 페이스로 해요.'}],
  core:[
-  {id:'a7',g:'core',name:'윗몸일으키기 머신 (가볍게)',q:'업도미널 크런치 머신 사용법',how:'가장 가벼운 무게로! 등은 등받이에 붙이고, 배를 살짝 조이는 만큼만 작게 움직여요. 허리가 뻐근하면 [바꾸기]로 다른 머신으로.',reps:10}],
+  {id:'a7',g:'core',name:'윗몸일으키기 머신 (가볍게)',cal:3.8,q:'업도미널 크런치 머신 사용법',how:'가장 가벼운 무게로! 등은 등받이에 붙이고, 배를 살짝 조이는 만큼만 작게 움직여요. 허리가 뻐근하면 [바꾸기]로 다른 머신으로.',reps:10}],
  mach:[
-  {id:'l1',g:'mach',name:'레그프레스',q:'레그프레스 사용법',how:'등과 엉덩이를 등받이에 딱 붙이고 밀어요. 무릎은 끝까지 펴지 말기. 큰 근육을 쓰면 지방이 잘 타요.'},
-  {id:'u1',g:'mach',name:'랫풀다운',q:'랫풀다운 사용법',how:'가슴을 펴고 바를 쇄골 쪽으로 당겨요. 몸을 뒤로 젖히지 않기.'},
-  {id:'l2',g:'mach',name:'레그 익스텐션',q:'레그 익스텐션 사용법',how:'다리를 쭉 펴고 1초 멈춘 뒤 천천히 내려요. 허벅지 앞이 뜨거워져요.'},
-  {id:'l4',g:'mach',name:'힙 어브덕션',q:'힙 어브덕션 머신 사용법',how:'다리를 바깥으로 밀어요. 엉덩이 옆이 뜨거워지면 성공.'},
-  {id:'l5',g:'mach',name:'힙 어덕션',q:'힙 어덕션 머신 사용법',how:'다리를 안쪽으로 모아요. 허벅지 안쪽 운동이에요.'},
-  {id:'u2',g:'mach',name:'체스트프레스',q:'체스트프레스 머신 사용법',how:'등을 등받이에 붙인 채 앞으로 밀어요. 팔꿈치는 끝까지 펴지 않기.'},
-  {id:'u8',g:'mach',name:'숄더프레스 머신',q:'숄더프레스 머신 사용법',how:'등받이에 기대어 머리 위로 밀어 올려요. 허리가 뜨지 않게.'},
-  {id:'u4',g:'mach',name:'펙덱 플라이',q:'펙덱 플라이 사용법',how:'큰 나무를 안듯이 팔을 모으고, 천천히 벌려요.'}],
+  {id:'l1',g:'mach',name:'레그프레스',cal:4.8,q:'레그프레스 사용법',how:'등과 엉덩이를 등받이에 딱 붙이고 밀어요. 무릎은 끝까지 펴지 말기. 큰 근육을 쓰면 지방이 잘 타요.'},
+  {id:'u1',g:'mach',name:'랫풀다운',cal:4.2,q:'랫풀다운 사용법',how:'가슴을 펴고 바를 쇄골 쪽으로 당겨요. 몸을 뒤로 젖히지 않기.'},
+  {id:'l2',g:'mach',name:'레그 익스텐션',cal:4.2,q:'레그 익스텐션 사용법',how:'다리를 쭉 펴고 1초 멈춘 뒤 천천히 내려요. 허벅지 앞이 뜨거워져요.'},
+  {id:'l4',g:'mach',name:'힙 어브덕션',cal:3.8,q:'힙 어브덕션 머신 사용법',how:'다리를 바깥으로 밀어요. 엉덩이 옆이 뜨거워지면 성공.'},
+  {id:'l5',g:'mach',name:'힙 어덕션',cal:3.8,q:'힙 어덕션 머신 사용법',how:'다리를 안쪽으로 모아요. 허벅지 안쪽 운동이에요.'},
+  {id:'u2',g:'mach',name:'체스트프레스',cal:4.2,q:'체스트프레스 머신 사용법',how:'등을 등받이에 붙인 채 앞으로 밀어요. 팔꿈치는 끝까지 펴지 않기.'},
+  {id:'u8',g:'mach',name:'숄더프레스 머신',cal:4.0,q:'숄더프레스 머신 사용법',how:'등받이에 기대어 머리 위로 밀어 올려요. 허리가 뜨지 않게.'},
+  {id:'u4',g:'mach',name:'펙덱 플라이',cal:3.8,q:'펙덱 플라이 사용법',how:'큰 나무를 안듯이 팔을 모으고, 천천히 벌려요.'}],
  cool:[
-  {id:'s1',name:'허벅지 앞 늘리기',how:'벽을 잡고 한쪽 발목을 뒤로 잡아요. 30초씩 양쪽.'},
-  {id:'s2',name:'종아리 늘리기',how:'벽을 밀며 한 발을 뒤로 쭉. 30초씩 양쪽.'},
-  {id:'s3',name:'가슴 열기',how:'기둥에 팔을 대고 몸을 반대로 살짝 돌려요.'},
-  {id:'s4',name:'어깨 당기기',how:'한 팔을 가슴 앞으로 가로질러 당겨요. 30초씩.'},
-  {id:'s5',name:'벤치에 앉아 4자 늘리기',how:'발목을 반대 무릎에 올리고 가슴을 편 채 그대로. 허리 숙이지 않기.'},
-  {id:'s6',name:'목 옆 늘리기',how:'귀를 어깨 쪽으로 천천히. 30초씩 양쪽.'},
-  {id:'s7',name:'깍지 끼고 위로 쭉',how:'손깍지를 끼고 하늘로 쭉 밀며 깊게 숨 쉬어요.'}]};
+  {id:'s1',name:'허벅지 앞 늘리기',cal:2.2,how:'벽을 잡고 한쪽 발목을 뒤로 잡아요. 30초씩 양쪽.'},
+  {id:'s2',name:'종아리 늘리기',cal:2.2,how:'벽을 밀며 한 발을 뒤로 쭉. 30초씩 양쪽.'},
+  {id:'s3',name:'가슴 열기',cal:2.2,how:'기둥에 팔을 대고 몸을 반대로 살짝 돌려요.'},
+  {id:'s4',name:'어깨 당기기',cal:2.2,how:'한 팔을 가슴 앞으로 가로질러 당겨요. 30초씩.'},
+  {id:'s5',name:'벤치에 앉아 4자 늘리기',cal:2.2,how:'발목을 반대 무릎에 올리고 가슴을 편 채 그대로. 허리 숙이지 않기.'},
+  {id:'s6',name:'목 옆 늘리기',cal:2.2,how:'귀를 어깨 쪽으로 천천히. 30초씩 양쪽.'},
+  {id:'s7',name:'깍지 끼고 위로 쭉',cal:2.2,how:'손깍지를 끼고 하늘로 쭉 밀며 깊게 숨 쉬어요.'}]};
 const CO={
  home:['오늘도 왔군. 50분이다. 도망칠 생각은 하지 마라.','어제의 너보다 딱 한 번만 더.','시작이 반이다. 나머지 반은 내가 끌고 간다.','핑계는 집에 두고 와라. 몸만 오면 된다.'],
  start:['좋다. 50분이다. 끝까지 간다.','왔군. 오늘도 시작이다.'],
  warm:['몸부터 데운다. 서두르지 마라.','천천히. 오늘 긴 여정이다.'],
  cardio:['호흡 유지. 페이스는 네가 정한다.','땀은 거짓말 안 한다.','대화가 겨우 될 정도. 그 속도다.'],
+ swim:['물속에서도 자세가 생명이다. 호흡에 집중해라.','물살을 갈라라. 전신 운동의 끝판왕이다.','서두르지 마라. 길게 뻗고 끝까지 간다.'],
  strength:['허리 곧게. 천천히. 그게 진짜다.','무게보다 자세다.','내려갈 때 천천히. 버텨라.'],
  core:['배꼽을 등에 붙여라. 뱃살, 오늘 끝장낸다.','배에 힘. 숨은 참지 말고 내쉬어라.','허리 말고 배로 한다. 천천히.'],
  rest:['쉬어라. 숨 고르고 다시 간다.','물 한 모금. 딱 거기까지.'],
@@ -222,7 +228,7 @@ const CO={
  swap:['바꿔도 된다. 대신 대충은 안 된다.','좋다. 이걸로 간다.'],
  skip:['이번만이다.','넘어간다. 다음 건 제대로.'],
  done:['오늘도 해냈다. 인정한다.','50분 완료. 내일 또 보자.','이게 꾸준함이다. 잘했다.']};
-const KL={warm:'준비운동',cardio:'유산소',strength:'근력',cool:'마무리 스트레칭'};
+const KL={warm:'준비운동',cardio:'유산소',swim:'수영',strength:'근력',cool:'마무리 스트레칭'};
 const $=s=>document.querySelector(s);
 const line=k=>CO[k][Math.floor(Math.random()*CO[k].length)];
 const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
@@ -231,7 +237,7 @@ const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Strin
 const TODAY=dk(new Date());
 let S=Object.assign({level:'easy',voice:'1',sound:'1',vib:'1'},ld('o50.set',{}));
 let REC=ld('o50.rec',{});
-let RR=ld('o50.reroll',{d:TODAY,n:0}); if(RR.d!==TODAY)RR={d:TODAY,n:0};
+let RR=Object.assign({d:TODAY,n:0,mode:null},ld('o50.reroll',{})); if(RR.d!==TODAY)RR={d:TODAY,n:0,mode:null};
 let PLAN=null,R=null,ac=null,lock=null,koV=null;
 
 function hash(s){let h=1779033703;for(const c of s){h=Math.imul(h^c.charCodeAt(0),3432918353);h=h<<13|h>>>19}return h>>>0}
@@ -240,29 +246,36 @@ function shuf(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(
 function lastIds(){const k=Object.keys(REC).filter(x=>x<TODAY).sort().pop();return new Set(k?REC[k].ids||[]:[])}
 function lv(){return S.level==='normal'?{sets:3,reps:12,rest:45}:{sets:2,reps:10,rest:60}}
 const est=st=>st.t==='time'?st.sec:st.sets*((st.ex.hold||40)+st.rest)+30;
+const kcal=st=>{const c=st.ex.cal||3,rate=Array.isArray(c)?c[S.level==='normal'?1:0]:c;return Math.max(1,Math.round(rate*(est(st)/60)))};
+const spec=ex=>!ex.spec?'':Array.isArray(ex.spec)?ex.spec[S.level==='normal'?1:0]:ex.spec;
 // 유튜브 쇼츠 검색으로 연결 (특정 영상이 지워져도 링크가 깨지지 않게)
-const yt=ex=>{const q=ex.q||(ex.m==='bike'?'실내자전거 올바른 자세':ex.m==='tread'?'러닝머신 경사 걷기 자세':'');return q?'https://www.youtube.com/results?search_query='+encodeURIComponent(q+' shorts'):''};
+const yt=ex=>{const q=ex.q||(ex.m==='bike'?'실내자전거 올바른 자세':ex.m==='tread'?'러닝머신 올바른 걷기 자세':'');return q?'https://www.youtube.com/results?search_query='+encodeURIComponent(q+' shorts'):''};
 const kl=st=>st.ex.g==='core'?'뱃살 운동':KL[st.k];
 const unit=st=>st.ex.hold?`${st.ex.hold}초 버티기`:st.ex.reps?`${st.ex.reps}회`:st.ex.g==='core'?`${st.reps*2}번`:`${st.reps}회`;
 
 function build(){
  const r=rng(hash(TODAY+'#'+RR.n+S.level)),avoid=lastIds(),L=lv();
+ const T=(k,ex,sec)=>({t:'time',k,ex,sec});
+ const isSwim=RR.mode==='swim'||(RR.mode===null&&!avoid.has('sw1')&&r()<0.25);
+ if(isSwim){
+  PLAN={theme:'수영',tpl:'수영 단독',isSwim:true,steps:[T('swim',EX.swim[0],3000)]};
+  return;
+ }
  const pick=(list,n)=>shuf(list.filter(x=>!avoid.has(x.id)),r).concat(shuf(list.filter(x=>avoid.has(x.id)),r)).slice(0,n);
  const theme='뱃살 타파';
  // 유산소 위주: 근력 머신 2개 + 윗몸일으키기 머신 (약 11분), 나머지는 유산소
  const str=[...pick(EX.mach,2),EX.core[0]].map(ex=>({t:'reps',k:'strength',ex,...L}));
  const strSec=str.reduce((s,x)=>s+est(x),0);
  const cSec=Math.max(15,Math.round((3000-600-strSec)/60))*60;
- const cs=pick(EX.cardio,6),c1=cs[0],c2=cs.find(x=>x.m!==c1.m);
+ const cs=pick(EX.cardio,2),c1=cs[0],c2=cs.find(x=>x.m!==c1.m)||cs[0];
  const tpl=['집중','릴레이','샌드위치'][Math.floor(r()*3)];
  const half=Math.round(cSec/120)*60;
- const T=(k,ex,sec)=>({t:'time',k,ex,sec});
  const warm=[T('warm',pick(EX.warm,1)[0],300)],cool=pick(EX.cool,5).map(ex=>T('cool',ex,60));
  let mid;
  if(tpl==='집중')mid=[T('cardio',c1,cSec),...str];
  else if(tpl==='릴레이')mid=[T('cardio',c1,half),T('cardio',c2,cSec-half),...str];
  else mid=[T('cardio',c1,half),str[0],T('cardio',c2,cSec-half),...str.slice(1)];
- PLAN={theme,tpl,steps:[...warm,...mid,...cool]};
+ PLAN={theme,tpl,isSwim:false,steps:[...warm,...mid,...cool]};
 }
 function fmtMin(s){return Math.round(s/60)+'분'}
 function renderHome(){
@@ -271,15 +284,20 @@ function renderHome(){
  $('#line').textContent=line('home');
  $('#theme').textContent=`${PLAN.theme} 데이`;
  const tot=PLAN.steps.reduce((s,x)=>s+est(x),0);
- $('#est').textContent=`${PLAN.tpl} 코스 · 약 ${fmtMin(tot)}`;
+ const totCal=PLAN.steps.reduce((s,x)=>s+kcal(x),0);
+ $('#est').textContent=`${PLAN.isSwim?PLAN.tpl:PLAN.tpl+' 코스'} · 약 ${fmtMin(tot)} · 약 ${totCal}kcal`;
  let t=0;
  $('#list').innerHTML=PLAN.steps.map((st,i)=>{
   const a=t;t+=est(st);
   if(st.k==='cool'&&PLAN.steps[i-1].k==='cool')return'';
-  if(st.k==='cool'){const n=PLAN.steps.filter(x=>x.k==='cool');return`<li class="k-cool"><span class="tm">${fmtMin(a)}</span><div><b><span class="dot"></span>스트레칭 ${n.length}가지</b><small>${n.map(x=>x.ex.name).join(', ')}</small></div></li>`}
-  const info=st.t==='time'?`${kl(st)} · ${fmtMin(st.sec)}`:`${kl(st)} · ${unit(st)} × ${st.sets}세트`;
-  const y=st.k==='strength'?yt(st.ex):'';
-  return`<li class="k-${st.k}"><span class="tm">${fmtMin(a)}</span><div><b><span class="dot"></span>${st.ex.name}</b><small>${info}</small>${y?`<a class="yt sm" href="${y}" target="_blank" rel="noopener">▶ 사용법 영상</a>`:''}</div></li>`}).join('');
+  if(st.k==='cool'){
+   const n=PLAN.steps.filter(x=>x.k==='cool');
+   const cCal=n.reduce((s,x)=>s+kcal(x),0);
+   return`<li class="k-cool"><span class="tm">${fmtMin(a)}</span><div><b><span class="dot"></span>스트레칭 ${n.length}가지</b><small>마무리 · ${n.length}분 · 약 ${cCal}kcal · ${n.map(x=>x.ex.name).join(', ')}</small></div></li>`}
+  const info=st.t==='time'?`${kl(st)} · ${fmtMin(st.sec)} · 약 ${kcal(st)}kcal`:`${kl(st)} · ${unit(st)} × ${st.sets}세트 · 약 ${kcal(st)}kcal`;
+  const sp=spec(st.ex);
+  const y=st.k==='strength'||st.k==='swim'?yt(st.ex):'';
+  return`<li class="k-${st.k}"><span class="tm">${fmtMin(a)}</span><div><b><span class="dot"></span>${st.ex.name}</b><small>${info}</small>${sp?`<br><span class="spec">${sp}</span>`:''}${y?`<a class="yt sm" href="${y}" target="_blank" rel="noopener">▶ 사용법 영상</a>`:''}</div></li>`}).join('');
  // 기록
  let n=0;const c=new Date();if(!REC[dk(c)])c.setDate(c.getDate()-1);
  while(REC[dk(c)]){n++;c.setDate(c.getDate()-1)}
@@ -291,7 +309,11 @@ function renderHome(){
  let h='일월화수목금토'.split('').map(x=>`<i>${x}</i>`).join('')+'<span></span>'.repeat(first);
  for(let i=1;i<=days;i++){const k=ym+'-'+String(i).padStart(2,'0');h+=`<span class="${REC[k]?'on':''} ${k===TODAY?'td':''}">${i}</span>`}
  $('#cal').innerHTML=h;
- $('#go').textContent=R?'운동 화면 펼치기':'시작!';$('#reroll').hidden=!!R;
+ $('#go').textContent=R?'운동 화면 펼치기':'시작!';
+ $('#acts').hidden=!!R;
+ $('#reroll').hidden=PLAN.isSwim;
+ $('#acts').classList.toggle('one',PLAN.isSwim);
+ $('#swimbtn').textContent=PLAN.isSwim?'헬스장 루틴으로':'수영 데이로';
  document.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',S[g.dataset.k]===b.dataset.v)));
 }
 
@@ -368,8 +390,10 @@ function drawTime(){
 }
 function draw(){
  const st=cur(),nx=R.steps[R.i+1];
- $('#rkind').innerHTML=`<span class="dot k-${st.k}"></span>${kl(st)}`;
- $('#rname').textContent=st.ex.name;$('#rhow').textContent=st.ex.how;
+ $('#rkind').innerHTML=`<span class="dot k-${st.k}"></span>${kl(st)} · 예상 약 ${kcal(st)}kcal`;
+ $('#rname').textContent=st.ex.name;
+ const sp=spec(st.ex);$('#rspec').hidden=!sp;$('#rspec').textContent=sp;
+ $('#rhow').textContent=st.ex.how;
  const y=yt(st.ex);$('#ryt').hidden=!y;if(y)$('#ryt').href=y;
  $('#rsub').textContent=R.phase==='prep'?'준비':R.phase==='rest'?'휴식':st.t==='reps'?`${R.set}/${st.sets} 세트`:'남은 시간';
  $('#main').textContent=R.phase==='prep'?'바로 시작':R.phase==='rest'?'휴식 끝, 바로 시작':st.t==='reps'?'세트 완료!':'완료하고 다음';
@@ -377,12 +401,15 @@ function draw(){
  $('#barf').style.width=(R.i/R.steps.length*100)+'%';
  $('#pause').textContent=R.paused?'계속':'일시정지';
  $('#pause').disabled=!R.end&&!R.paused;
+ $('#swap').disabled=st.k==='swim';
  $('#mname').textContent=st.ex.name;$('#mdot').className=`dot k-${st.k}`;$('#mmain').textContent=R.phase==='work'?(st.t==='reps'?'세트 완료':'다음'):'시작';
  drawTime();
 }
 function pause(on){if(on&&!R.paused&&R.end){R.left=R.end-Date.now();R.paused=true}else if(!on&&R.paused){R.end=Date.now()+R.left;R.paused=false}draw()}
 function swap(){
- const st=cur(),used=new Set(R.steps.map(x=>x.ex.id));
+ const st=cur();
+ if(st.k==='swim'){say('오늘은 수영만 하는 날이다. 끝까지 간다.');return}
+ const used=new Set(R.steps.map(x=>x.ex.id));
  const pool=st.k==='strength'?[...EX.mach,...EX.core]:EX[st.k];
  const c=pool.filter(x=>!used.has(x.id));if(!c.length){say('바꿀 게 없다. 이걸로 간다.');return}
  st.ex=c[Math.floor(Math.random()*c.length)];R.set=1;R.end=0;R.paused=false;
@@ -398,13 +425,16 @@ function endRun(){R=null;$('#mini').hidden=true;document.body.classList.remove('
 function close(){endRun();try{speechSynthesis.cancel()}catch(e){}try{lock&&lock.release()}catch(e){}lock=null;$('#run').hidden=true;$('#done').hidden=true;$('#ask').hidden=true;$('#home').hidden=false;renderHome();scrollTo(0,0)}
 function finish(){
  const m=Math.round((Date.now()-R.t0)/60000);
- REC[TODAY]={m,ids:R.steps.map(x=>x.ex.id)};sv('o50.rec',REC);
+ const totCal=R.steps.reduce((s,x)=>s+kcal(x),0),cnt=R.steps.length,isSwim=PLAN.isSwim;
+ REC[TODAY]={m,ids:R.steps.map(x=>x.ex.id),kcal:totCal};sv('o50.rec',REC);
  endRun();$('#run').hidden=true;$('#home').hidden=true;$('#done').hidden=false;
- const l=line('done');$('#dsay').textContent=l;$('#dstat').textContent=`${m}분 동안 ${PLAN.steps.length}가지 운동을 해냈어요.`;
+ const l=line('done');$('#dsay').textContent=l;
+ $('#dstat').textContent=isSwim?`${m}분 동안 수영 완료 · 예상 약 ${totCal}kcal 소모`:`${m}분 동안 ${cnt}가지 운동 완료 · 예상 약 ${totCal}kcal 소모`;
  ding();tone(2093,.6,.35);vib([100,60,100,60,300]);speak(l)}
 
 $('#go').onclick=()=>R?mini(false):start();
-$('#reroll').onclick=()=>{if(R)return;RR.n++;sv('o50.reroll',RR);build();renderHome()};
+$('#reroll').onclick=()=>{if(R)return;RR.n++;RR.mode='gym';sv('o50.reroll',RR);build();renderHome()};
+$('#swimbtn').onclick=()=>{if(R)return;RR.mode=PLAN.isSwim?'gym':'swim';sv('o50.reroll',RR);build();renderHome()};
 const act=()=>{if(R.paused)pause(false);if(R.phase==='prep')work();else if(R.phase==='rest'){R.set++;work()}else if(cur().t==='reps')doneSet();else next()};
 $('#main').onclick=act;$('#mmain').onclick=act;
 $('#fold').onclick=()=>mini(true);$('#mexp').onclick=()=>mini(false);$('#vtest').onclick=testVoice;
